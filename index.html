@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANAIJA | Alquileres en Villa Gesell</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuración de la fuente Inter y scroll suave */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Fondo muy claro */
+        }
+        /* Estilos para Modales y Caja de Mensaje */
+        .modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal:not(.hidden) .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. BARRA DE NAVEGACIÓN FIJA -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:-px-8 py-3 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-bold text-teal-600 hover:text-teal-700 transition duration-300">
+                ANAIJA
+            </a>
+            <nav class="space-x-4">
+                <a href="#inicio" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300 hidden sm:inline">Inicio</a>
+                <a href="#propiedades" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300 hidden sm:inline">Propiedades</a>
+                <a href="#contacto" class="text-gray-600 hover:text-teal-600 font-medium transition duration-300">Contacto</a>
+                
+                <!-- Botón de Menú para móvil (simulado) -->
+                <button id="menu-button" class="sm:hidden text-gray-600 hover:text-teal-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. PÁGINA PRINCIPAL / INICIO -->
+        <section id="inicio" class="py-16 md:py-24 bg-teal-50">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight mb-4">
+                    Tus Vacaciones Perfectas en <span class="text-teal-600">Villa Gesell</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+                    Propiedades modernas y equipadas, listas para tu descanso.
+                </p>
+
+                <!-- Propiedades en Home -->
+                <div id="propiedades" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                    <!-- Propiedad 1: Casa para 6 personas (Con foto real) -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-500 cursor-pointer" onclick="openModal('casa6')">
+                        <img src="https://b51eafe4da.cbaul-cdnwnd.com/783a6402eeb4fdeb6421b255b3d0111c/200000055-3ac073ac08/450/portada-7.webp?ph=b51eafe4da" 
+                             alt="Casa para 6 personas en Villa Gesell" 
+                             class="w-full h-64 object-cover transition duration-500 group-hover:opacity-90"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/0E7490/FFFFFF?text=CASA+6+PERSONAS';">
+                        <div class="p-6 text-left">
+                            <h2 class="text-3xl font-bold text-teal-800 mb-2">Casa para 6 personas</h2>
+                            <p class="text-gray-600 mb-4">Ubicación céntrica, 3 ambientes, con parrilla, entrada para auto y ¡Pet Friendly!</p>
+                            <button class="text-teal-600 font-semibold flex items-center hover:text-teal-700 transition duration-300">
+                                Ver Detalles y Contacto 
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Propiedad 2: Departamento para 4 personas (FOTO ACTUALIZADA) -->
+                    <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-500 cursor-pointer" onclick="openModal('depto4')">
+                        <img src="https://b51eafe4da.cbaul-cdnwnd.com/783a6402eeb4fdeb6421b255b3d0111c/200000060-424ea424ec/IMG_20231230_095629246.webp?ph=b51eafe4da" 
+                             alt="Departamento para 4 personas" 
+                             class="w-full h-64 object-cover transition duration-500 group-hover:opacity-90"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/991B1B/FFFFFF?text=DEPARTAMENTO+4+PERSONAS';">
+                        <div class="p-6 text-left">
+                            <h2 class="text-3xl font-bold text-red-800 mb-2">Departamento para 4 personas</h2>
+                            <p class="text-gray-600 mb-4">¡Ubicación excelente! Tres ambientes, gas natural, TV, WiFi y todos los servicios incluidos. ¡Ver detalles!</p>
+                            <button class="text-red-600 font-semibold flex items-center hover:text-red-700 transition duration-300">
+                                Ver Detalles y Contacto 
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 4. SECCIÓN DE CONTACTO GENERAL -->
+        <section id="contacto" class="py-16 md:py-24 bg-gray-100">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Contáctanos y Reserva</h2>
+                <p class="text-lg text-gray-600 mb-12">Estamos listos para responder tus preguntas y asegurar tu alojamiento.</p>
+
+                <div class="flex justify-center">
+                    <!-- Botón WhatsApp (General) - Llama a la función de fallback -->
+                    <button onclick="attemptWhatsappContact('general')" class="flex items-center justify-center bg-green-500 text-white p-4 rounded-xl shadow-lg hover:bg-green-600 transition duration-300 transform hover:scale-105 w-full max-w-sm">
+                        <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.001 2.001C6.48 2.001 2 6.481 2 12.001c0 3.018 1.309 5.751 3.411 7.641l-1.09 3.96 4.093-1.076a9.982 9.982 0 005.587 1.474c5.52 0 10.001-4.48 10.001-10.001S17.521 2.001 12.001 2.001zm3.899 12.399l-.8.499c-1.399.7-3.099 1.05-4.899.199-1.801-.85-2.901-2.4-2.901-4.05 0-.25.05-.45.1-.65l.55-1.35c.05-.1.15-.1.25-.1l1.5-.5c.05 0 .15.05.15.15l.55 1.3c.05.15.05.3.05.45l-.2 1.3c0 .2.05.3.15.45.35.65.9 1.05 1.55 1.35.15.05.25.1.4.05l1.3-.25c.15 0 .3.05.4.15l1.35.5c.05.15.1.25.1.35 0 .15-.05.25-.15.4l-.5 1.5c0 .1-.1.2-.2.2z"/></svg>
+                        <span class="font-semibold text-lg">Enviar WhatsApp (54 2255-417594)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2025 ANAIJA. Todos los derechos reservados. | Diseño Moderno.</p>
+        </div>
+    </footer>
+
+    <!-- 3. MODAL DE DETALLES DE PROPIEDAD (Oculto por defecto) -->
+    <div id="propertyModal" class="modal fixed inset-0 bg-black bg-opacity-75 z-[100] flex items-center justify-center p-4 hidden" onclick="closeModal()">
+        <div id="modalContent" class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="sticky top-0 bg-white p-4 border-b flex justify-end">
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-800 transition">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="p-6 md:p-10">
+                <h3 id="modalTitle" class="text-4xl font-extrabold mb-3 text-teal-700"></h3>
+                <p id="modalDescription" class="text-gray-700 mb-8 text-lg"></p>
+
+                <!-- 
+                    SECCIÓN DE GALERÍA DE FOTOS 
+                -->
+                <h4 class="text-2xl font-bold text-gray-800 mb-5 border-b pb-2">Galería de Fotos</h4>
+                <div id="modalGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <!-- Contenido de la galería inyectado por JavaScript -->
+                </div>
+                
+                <!-- 
+                    SECCIÓN DE BOTONES DE CTA (YouTube y WhatsApp)
+                -->
+                <div class="mt-10 text-center flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <!-- Botón para Ver Video en YouTube -->
+                    <!-- *** CAMBIO CLAVE: Se añade el onclick para forzar la apertura vía JS *** -->
+                    <a id="modalVideoLink" href="#" onclick="openYouTubeVideo(currentPropertyId); return false;" target="_blank" class="flex items-center justify-center bg-red-600 text-white font-bold py-3 px-8 rounded-xl hover:bg-red-700 transition duration-300 shadow-xl">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 15l6-3-6-3v6z"/><path d="M21.56 7.43c-.22-.84-.81-1.5-1.65-1.72C18 5 12 5 12 5s-6 0-7.91.71c-.84.22-1.43.88-1.65 1.72C2 9.3 2 12 2 12s0 2.7.09 4.57c.22.84.81 1.5 1.65 1.72C6 19 12 19 12 19s6 0 7.91-.71c.84-.22 1.43-.88 1.65-1.72C22 14.7 22 12 22 12s0-2.7-.44-4.57zM20 12l-8 4.79V7.21L20 12z"/></svg>
+                        Ver Video en YouTube
+                    </a>
+
+                    <!-- Botón CTA del modal - Llama a la función de fallback -->
+                    <a id="modalCtaButton" href="#" target="_blank" onclick="attemptWhatsappContact(currentPropertyId); return false;" class="flex items-center justify-center bg-teal-600 text-white font-bold py-3 px-8 rounded-xl hover:bg-teal-700 transition duration-300 shadow-xl">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.001 2.001C6.48 2.001 2 6.481 2 12.001c0 3.018 1.309 5.751 3.411 7.641l-1.09 3.96 4.093-1.076a9.982 9.982 0 005.587 1.474c5.52 0 10.001-4.48 10.001-10.001S17.521 2.001 12.001 2.001z"/></svg>
+                        Consultar Disponibilidad (WhatsApp)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 4. LIGHTBOX / MODAL DE ZOOM DE IMAGEN -->
+    <div id="lightboxModal" class="modal fixed inset-0 bg-black bg-opacity-95 z-[101] flex items-center justify-center p-4 hidden" onclick="closeLightbox()">
+        <div class="relative w-full h-full flex items-center justify-center" onclick="event.stopPropagation()">
+            <img id="lightboxImage" src="" alt="Imagen ampliada" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl">
+            
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white bg-black bg-opacity-50 p-2 rounded-full hover:bg-opacity-75 transition z-10">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. CAJA DE MENSAJE (CUSTOM ALERT/FALLBACK) -->
+    <div id="messageBoxModal" class="modal fixed inset-0 bg-black bg-opacity-75 z-[102] flex items-center justify-center p-4 hidden" onclick="closeMessageBox()">
+        <div class="modal-content bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full text-center" onclick="event.stopPropagation()">
+            <div id="messageBoxIcon" class="mb-4 text-4xl text-red-500">
+                <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h4 id="messageBoxTitle" class="text-xl font-bold text-gray-800 mb-2">¡Problemas con WhatsApp!</h4>
+            <p id="messageBoxMessage" class="text-gray-600 mb-6">Parece que el enlace directo no funcionó. Por favor, copia el número y agrégalo manualmente:</p>
+            <div class="bg-gray-100 p-3 rounded-lg border border-gray-300 mb-6">
+                <span id="phoneNumberDisplay" class="text-xl font-mono text-green-700">+54 2255 417594</span>
+                <button onclick="copyNumber()" class="ml-3 text-sm text-blue-600 hover:text-blue-800 font-semibold transition" id="copyButton">
+                    [Copiar]
+                </button>
+            </div>
+            <button onclick="closeMessageBox()" class="w-full bg-teal-600 text-white font-bold py-2 rounded-lg hover:bg-teal-700 transition">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // --- CONSTANTES Y VARIABLES GLOBALES ---
+        const WHATSAPP_NUMBER_CLEAN = '542255417594'; // Número sin el +
+        // URL con el signo + para máxima compatibilidad
+        const WHATSAPP_URL_BASE = `https://wa.me/${WHATSAPP_NUMBER_CLEAN}`; // Usar solo los dígitos es más seguro
+        const DISPLAY_NUMBER = '+54 2255 417594'; // Número para mostrar al usuario
+
+        const modal = document.getElementById('propertyModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalVideoLink = document.getElementById('modalVideoLink'); // Enlace a YouTube
+        const modalCtaButton = document.getElementById('modalCtaButton'); // Botón de WhatsApp
+        const modalGallery = document.getElementById('modalGallery');
+        
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImage = document.getElementById('lightboxImage');
+        
+        const messageBoxModal = document.getElementById('messageBoxModal');
+        const phoneNumberDisplay = document.getElementById('phoneNumberDisplay');
+        
+        let currentPropertyId = null; 
+
+        // --- MOCK DATA ---
+        const properties = {
+            casa6: {
+                title: "Casa para 6 personas",
+                description: `
+                    <p class="mb-4">Este departamento de **tres ambientes** con capacidad para 6 personas está ubicado en pleno centro de Villa Gesell.</p>
+                    <div class="bg-teal-50 p-4 rounded-lg mb-6 border border-teal-200">
+                        <p class="font-semibold text-lg text-teal-800 mb-2">Ubicación Céntrica:</p>
+                        <ul class="list-disc list-inside text-teal-700 ml-4">
+                            <li>Paseo 104 entre Av. 4 y 5.</li>
+                            <li>A 1.5 cuadras de la Av. 3 y 104 (comienzo de la peatonal).</li>
+                            <li>A 4 cuadras del mar.</li>
+                        </ul>
+                    </div>
+                    <p class="font-semibold text-gray-800 mb-3 text-xl">Comodidades y Servicios (¡Pet Friendly!):</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-6 text-sm text-gray-700">
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 5l-8 4v6l8 4 8-4V9l-8-4zM4 10l8 4 8-4M12 18l-5-2.5V10l5 2.5 5-2.5v5.5L12 18z"/></svg> 2 Dormitorios</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M2 10h14a2 2 0 012 2v6a2 2 0 01-2 2H2a2 2 0 01-2-2v-6a2 2 0 012-2zm0-4h14a2 2 0 012 2v2H0V8a2 2 0 012-2z"/></svg> Cocina Comedor</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg> Baño c/ Bañadera</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M22 8.5C22 7.67 21.33 7 20.5 7h-17C2.67 7 2 7.67 2 8.5V17h2v-3h16v3h2V8.5zm-1.5 5.5H3.5v-5h17v5zM17 17h2v-3h-2v3zM5 17h2v-3H5v3z"/></svg> Heladera c/ Freezer</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H4V5h16v14zM10 9v6l5-3-5-3z"/></svg> TV Directv (32")</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> Agua Caliente 24 hs.</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M2 13h2v4H2zm3 4h4v-4H5zm5 0h4v-4h-4zm5 0h4v-4h-4zm3-7h2v4h-2zm-18 7h2v-4H2z"/></svg> Entrada P/ Auto</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 18c-2.21 0-4-1.79-4-4v-1h2v1c0 1.1.9 2 2 2s2-.9 2-2v-1h2v1c0 2.21-1.79 4-4 4zM18 10V8c0-3.31-2.69-6-6-6S6 4.69 6 8v2H3v9h18v-9h-3zm-2 0h-8V8c0-2.21 1.79-4 4-4s4 1.79 4 4v2z"/></svg> Parrilla Privada</p>
+                        <p class="flex items-center font-bold text-lg"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-3.87 0-7 3.13-7 7 0 3.01 1.95 5.57 4.54 6.54L12 22l2.46-6.46C17.05 14.57 19 12.01 19 9c0-3.87-3.13-7-7-7zm0 13c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg> Pet Friendly</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM4 18V6h16v12H4zm8-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-4 4h8c.55 0 1-.45 1-1s-.45-1-1-1H8c-.55 0-1 .45-1 1s.45 1 1 1z"/></svg> WIFI</p>
+                        <p class="flex items-center"><svg class="w-5 h-5 mr-2 text-teal-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2v6h-2z"/></svg
